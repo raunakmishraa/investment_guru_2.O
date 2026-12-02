@@ -216,3 +216,13 @@ The architecture can proceed with the following defaults, but these business dec
 ## 12. Definition of done
 
 The MVP is complete when all Must requirements work end-to-end in staging, staff can operate the payment queue without developer intervention, no pending/rejected learner can access private course benefits, notifications are idempotent, and the business owner has approved the course, payment, privacy and refund content.
+
+
+## 13. Confirmed deployment and integration decisions
+
+- Keep the existing public website's current design and framework-free implementation. Do not replace or visually redesign the marketing website as part of LMS delivery.
+- Deploy the learner/admin application independently to a dedicated LMS subdomain. The working example is `learn.investmentguru.com.np`; the owner must confirm the final domain and DNS access before deployment.
+- The public website should link to the LMS for registration, sign-in, enrollment and learner account functions.
+- Django REST Framework is the backend API. It owns authoritative course, offering, price, enrollment and payment state.
+- Use PostgreSQL for production data and a managed private video service for online lessons. Provider selection remains an implementation decision to finalize before video integration.
+- Local development uses Docker Compose; staging and production require separate secrets, databases, storage and email configuration.
