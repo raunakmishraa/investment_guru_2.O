@@ -189,3 +189,20 @@ Maintain separate local, staging and production environments. Each must have sep
 ## 10. Acceptance criteria
 
 The technical implementation is ready for launch when a learner can register and verify email, choose a course mode, submit payment evidence, see the pending state, receive a decision email, and—only after approval—access the correct physical or online benefits. Staff decisions must be auditable, and no private file or lesson may be accessible by changing an ID or URL.
+
+
+## 11. Confirmed implementation decisions
+
+The owner has confirmed the following choices for the initial implementation:
+- Backend: Django with Django REST Framework.
+- Database: PostgreSQL.
+- Video: managed private video hosting with signed playback; select the provider before implementing provider-specific APIs.
+- Deployment: separate LMS subdomain, provisionally `learn.investmentguru.com.np`; final hostname and DNS ownership must be confirmed.
+- Public website: retain the existing HTML/CSS/JavaScript design and deploy it independently. Add only clear links/CTAs to the LMS; do not redesign the marketing pages as part of the foundation.
+- Integration: versioned API between the public site and the LMS. The LMS owns course, pricing, enrollment and payment business rules.
+
+## 12. Foundation implementation status
+
+The initial Django scaffold is committed under `backend/` and includes environment-driven settings, PostgreSQL Docker Compose for local development, a custom email-based user model, learner/staff role field, starter registration/login/token refresh/logout/profile endpoints, a database-aware health endpoint and app boundaries for courses, enrollments, payments, learning, notifications and audit. The public website has not been visually redesigned.
+
+This is a foundation scaffold, not a production-ready LMS. Email verification delivery, password reset, course and offering models, payment evidence storage/review, physical class data, managed video provider integration, production secret/storage setup and frontend portals remain subsequent phases. Confirm the final subdomain, video provider and payment/email providers before production configuration.
