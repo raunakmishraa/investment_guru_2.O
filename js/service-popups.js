@@ -3,7 +3,7 @@
   "use strict";
 
   document.addEventListener("DOMContentLoaded", function () {
-    const modalIds = ["journalModal", "homeAnnouncementModal"];
+    const modalIds = ["journalModal", "homeAnnouncementModal", "journalPopupModal"];
     const modals = modalIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -15,13 +15,22 @@
       document.body.style.overflow = "hidden";
     }
 
-    function closeModal(modal) {
+    function closeModal(modal, showNextPopup = true) {
       if (!modal) return;
       modal.hidden = true;
       const anotherOpen = modals.some((item) => !item.hidden);
       if (!anotherOpen) {
         document.body.classList.remove("ig-service-modal-open");
         document.body.style.overflow = "";
+      }
+
+      // Show the second landing-page popup only after the first announcement is dismissed.
+      if (showNextPopup && modal.id === "homeAnnouncementModal") {
+        window.setTimeout(function () {
+          if (document.visibilityState === "visible") {
+            openModal(document.getElementById("journalPopupModal"));
+          }
+        }, 350);
       }
     }
 
@@ -43,7 +52,7 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") {
         modals.forEach((modal) => {
-          if (!modal.hidden) closeModal(modal);
+          if (!modal.hidden) closeModal(modal, false);
         });
       }
     });
