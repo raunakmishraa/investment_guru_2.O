@@ -10,6 +10,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -79,31 +80,29 @@
                         <input required type="email" name="email" placeholder="your.email@example.com">
                     </label>
                     <label>Phone Number *
-                        <input required name="phone" placeholder="+977-9841234567">
+                        <input required type="tel" name="phone" placeholder="+977-9841234567">
+                    </label>
+                    <label>Consultation Type *
+                        <select required name="consultationType" id="consultationType" style="display:block;width:100%;border:1px solid #d8e0db;background:#fff;border-radius:10px;padding:13px 14px;margin-top:7px">
+                            <option value="">Select consultation type</option>
+                            <option value="1">Share Market Training (Basic to Advance)</option>
+                            <option value="2">IG Learning Club</option>
+                            <option value="3">Recorded Course (Basic to Advance)</option>
+                            <option value="4">Investment Planning</option>
+                            <option value="5">Portfolio Management Overview</option>
+                        </select>
                     </label>
                     <div class="form-row">
                         <label>Preferred Date *
-                            <input required type="date" name="preferredDate">
+                            <input required type="text" id="preferredDate" name="preferredDate" placeholder="Select consultation type first" readonly disabled>
                         </label>
-                        <label>Preferred Time
-                            <select name="preferredTime" style="display:block;width:100%;border:1px solid #d8e0db;background:#fff;border-radius:10px;padding:13px 14px;margin-top:7px">
-                                <option>10:00 AM</option>
-                                <option>12:00 PM</option>
-                                <option>2:00 PM</option>
-                                <option>4:00 PM</option>
-                                <option>6:00 PM</option>
+                        <label>Preferred Time *
+                            <select required id="preferredTime" name="preferredTime" disabled style="display:block;width:100%;border:1px solid #d8e0db;background:#fff;border-radius:10px;padding:13px 14px;margin-top:7px">
+                                <option value="">Select consultation type first</option>
                             </select>
                         </label>
                     </div>
-                    <label>Consultation Type
-                        <select name="consultationType" style="display:block;width:100%;border:1px solid #d8e0db;background:#fff;border-radius:10px;padding:13px 14px;margin-top:7px">
-                            <option>Investment Planning</option>
-                            <option>General Consultation</option>
-                            <option>Course Selection</option>
-                            <option>Portfolio Strategy</option>
-                            <option>Trading Strategy</option>
-                        </select>
-                    </label>
+                    <p class="consultation-schedule-help" id="consultationScheduleHelp" aria-live="polite">Choose a consultation type to see available dates and times.</p>
                     <label>Additional Message
                         <textarea name="message" rows="5" placeholder="Tell us about your goals..."></textarea>
                     </label>
@@ -143,74 +142,74 @@
     </footer>
     
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13"></script>
     <script src="js/main.js"></script>
     <script>
         $(function () {
+            const typeSelect = document.getElementById('consultationType');
+            const dateInput = document.getElementById('preferredDate');
+            const timeSelect = document.getElementById('preferredTime');
+            const scheduleHelp = document.getElementById('consultationScheduleHelp');
+            const formElement = document.getElementById('consultForm');
+
+            const schedules = {
+                "1": { days: [0, 1, 2, 3, 4, 5], times: ["12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM"], message: "Available Sunday–Friday. Choose a daytime slot (12:00 PM–1:30 PM) or evening slot (7:00 PM–8:30 PM)." },
+                "2": { days: [4], times: ["7:00 PM", "7:30 PM", "8:00 PM"], message: "Available Thursdays only, from 7:00 PM to 8:00 PM." },
+                "3": { days: [0, 1, 2, 3, 4, 5], times: ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"], message: "Available Sunday–Friday, from 9:00 AM to 5:00 PM." },
+                "4": { days: [0, 1, 2, 3, 4, 5], times: ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"], message: "Available Sunday–Friday, from 9:00 AM to 5:00 PM." },
+                "5": { days: [0, 1, 2, 3, 4, 5], times: ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"], message: "Available Sunday–Friday, from 9:00 AM to 5:00 PM." }
+            };
+
+            let activeDays = [];
+            const datePicker = flatpickr(dateInput, {
+                dateFormat: "Y-m-d",
+                altInput: true,
+                altFormat: "F j, Y",
+                minDate: "today",
+                disableMobile: true,
+                disable: [date => !activeDays.includes(date.getDay())]
+            });
+
+            function updateSchedule() {
+                const schedule = schedules[typeSelect.value];
+                datePicker.clear();
+                activeDays = schedule ? schedule.days : [];
+                datePicker.set('disable', [date => !activeDays.includes(date.getDay())]);
+                dateInput.disabled = !schedule;
+                if (datePicker.altInput) datePicker.altInput.disabled = !schedule;
+
+                timeSelect.innerHTML = '';
+                const placeholder = document.createElement('option');
+                placeholder.value = '';
+                placeholder.textContent = schedule ? 'Select a time' : 'Select consultation type first';
+                timeSelect.appendChild(placeholder);
+                if (schedule) {
+                    schedule.times.forEach(time => {
+                        const option = document.createElement('option');
+                        option.value = time;
+                        option.textContent = time;
+                        timeSelect.appendChild(option);
+                    });
+                }
+                timeSelect.disabled = !schedule;
+                scheduleHelp.textContent = schedule ? schedule.message : 'Choose a consultation type to see available dates and times.';
+            }
+
+            typeSelect.addEventListener('change', updateSchedule);
+            formElement.addEventListener('reset', function () { window.setTimeout(updateSchedule, 0); });
+
             $('#consultForm').on('submit', function (e) {
                 e.preventDefault();
-
                 const form = $(this);
-                // const submitBtn = form.find('.contact-submit-btn');
-                // const submitText = submitBtn.find('.submit-text');
-                // const submitLoading = submitBtn.find('.submit-loading');
-                
-                // Show loading state
-                // submitBtn.prop('disabled', true);
-                // submitText.hide();
-                // submitLoading.show();
-                // $('#contact-submitting').show(); // This element is not in the provided HTML, consider removing or adding.
-                // $('#contact-success, #contact-error').hide();
-
-                // Prepare form data
                 const formData = new URLSearchParams();
-                form.serializeArray().forEach(function(item) {
-                    formData.append(item.name, item.value);
-                });
-                
-                // Google Apps Script URL for contact form
+                form.serializeArray().forEach(function(item) { formData.append(item.name, item.value); });
                 const scriptUrl = 'https://script.google.com/macros/s/AKfycbzspAAiZMeZQydb_bsGsQGYqFiIu2NC133SNibHiaqLbfBvUlFhkOUbTuuccPRgjq6LSQ/exec';
-                
-                // Submit form
-                fetch(scriptUrl, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    body: formData
-                })
-                .then(() => {
-                    // console.log(formData.toString());
-                    // Show success message
-                    // $('#contact-submitting').hide(); // This element is not in the provided HTML, consider removing or adding.
-                    // $('#contact-success').show();
-                    form[0].reset();
-                    
-                    // Hide success message after 5 seconds
-                    setTimeout(() => {
-                        // $('#contact-success').hide();
-                    }, 5000);
-                })
-                .catch(() => {
-                    // Show error message
-                    // $('#contact-submitting').hide(); // This element is not in the provided HTML, consider removing or adding.
-                    // $('#contact-error').show();
-                    
-                    // Hide error message after 5 seconds
-                    setTimeout(() => {
-                        // $('#contact-error').hide();
-                    }, 5000);
-                })
-                .finally(() => {
-                    $('#consultStatus').text('Your consultation request has been submitted. We will contact you soon.').css('color', 'green');
-                    // Reset button state
-                    // submitBtn.prop('disabled', false);
-                    // submitText.show();
-                    // submitLoading.hide();
-                });
-                
-                // const d = Object.fromEntries(new FormData(this).entries());
-                // const subject = 'Free Consultation Request - ' + d.first + ' ' + d.last;
-                // const body = `Name: ${d.first} ${d.last}%0D%0AEmail: ${d.email}%0D%0APhone: ${d.phone}%0D%0ADate: ${d.date}%0D%0ATime: ${d.time}%0D%0AType: ${d.type}%0D%0A%0D%0A${d.message || ''}`;
-                // window.location.href = `mailto:investmentguru.np@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
-                
+                fetch(scriptUrl, { method: 'POST', mode: 'no-cors', body: formData })
+                    .then(() => { form[0].reset(); })
+                    .catch(() => { /* no-cors requests do not expose a readable response */ })
+                    .finally(() => {
+                        $('#consultStatus').text('Your consultation request has been submitted. We will contact you soon.').css('color', 'green');
+                    });
             });
         });
     </script>
