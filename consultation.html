@@ -85,11 +85,11 @@
                     <label>Consultation Type *
                         <select required name="consultationType" id="consultationType" style="display:block;width:100%;border:1px solid #d8e0db;background:#fff;border-radius:10px;padding:13px 14px;margin-top:7px">
                             <option value="">Select consultation type</option>
-                            <option value="1">Share Market Training (Basic to Advance)</option>
-                            <option value="2">IG Learning Club</option>
-                            <option value="3">Recorded Course (Basic to Advance)</option>
-                            <option value="4">Investment Planning</option>
-                            <option value="5">Portfolio Management Overview</option>
+                            <option value="Share Market Training (Basic to Advance)">Share Market Training (Basic to Advance)</option>
+                            <option value="IG Learning Club">IG Learning Club</option>
+                            <option value="Recorded Course (Basic to Advance)">Recorded Course (Basic to Advance)</option>
+                            <option value="Investment Planning">Investment Planning</option>
+                            <option value="Portfolio Management Overview">Portfolio Management Overview</option>
                         </select>
                     </label>
                     <div class="form-row">
@@ -153,11 +153,11 @@
             const formElement = document.getElementById('consultForm');
 
             const schedules = {
-                "1": { days: [0, 1, 2, 3, 4, 5], times: ["12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM"], message: "Available Sunday–Friday. Choose a daytime slot (12:00 PM–1:30 PM) or evening slot (7:00 PM–8:30 PM)." },
-                "2": { days: [4], times: ["7:00 PM", "7:30 PM", "8:00 PM"], message: "Available Thursdays only, from 7:00 PM to 8:00 PM." },
-                "3": { days: [0, 1, 2, 3, 4, 5], times: ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"], message: "Available Sunday–Friday, from 9:00 AM to 5:00 PM." },
-                "4": { days: [0, 1, 2, 3, 4, 5], times: ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"], message: "Available Sunday–Friday, from 9:00 AM to 5:00 PM." },
-                "5": { days: [0, 1, 2, 3, 4, 5], times: ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"], message: "Available Sunday–Friday, from 9:00 AM to 5:00 PM." }
+                "Share Market Training (Basic to Advance)": { days: [0, 1, 2, 3, 4, 5], times: ["12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM"], message: "Available Sunday–Friday. Choose a daytime slot (12:00 PM–1:30 PM) or evening slot (7:00 PM–8:30 PM)." },
+                "IG Learning Club": { days: [4], times: ["7:00 PM", "7:30 PM", "8:00 PM"], message: "Available Thursdays only, from 7:00 PM to 8:00 PM." },
+                "Recorded Course (Basic to Advance)": { days: [0, 1, 2, 3, 4, 5], times: ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"], message: "Available Sunday–Friday, from 9:00 AM to 5:00 PM." },
+                "Investment Planning": { days: [0, 1, 2, 3, 4, 5], times: ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"], message: "Available Sunday–Friday, from 9:00 AM to 5:00 PM." },
+                "Portfolio Management Overview": { days: [0, 1, 2, 3, 4, 5], times: ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"], message: "Available Sunday–Friday, from 9:00 AM to 5:00 PM." }
             };
 
             let activeDays = [];
