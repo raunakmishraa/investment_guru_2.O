@@ -171,6 +171,7 @@
             });
 
             function updateSchedule() {
+                dateInput.placeholder = 'Select Preferred Date'
                 const schedule = schedules[typeSelect.value];
                 datePicker.clear();
                 activeDays = schedule ? schedule.days : [];
