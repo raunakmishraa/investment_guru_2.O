@@ -3,7 +3,8 @@
   "use strict";
 
   document.addEventListener("DOMContentLoaded", function () {
-    const modalIds = ["journalModal", "homeAnnouncementModal", "journalPopupModal"];
+    const modalIds = ["journalModal", "consultationInviteModal", "homeAnnouncementModal", "journalPopupModal"];
+    const popupSequence = ["consultationInviteModal", "homeAnnouncementModal", "journalPopupModal"];
     const modals = modalIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -24,12 +25,12 @@
         document.body.style.overflow = "";
       }
 
-      // Show the second landing-page popup only after the first announcement is dismissed.
-      if (showNextPopup && modal.id === "homeAnnouncementModal") {
+      // Present the landing-page popups in order, starting with the free consultation invitation.
+      const sequenceIndex = popupSequence.indexOf(modal.id);
+      if (showNextPopup && sequenceIndex !== -1 && sequenceIndex < popupSequence.length - 1) {
+        const nextPopupId = popupSequence[sequenceIndex + 1];
         window.setTimeout(function () {
-          if (document.visibilityState === "visible") {
-            openModal(document.getElementById("journalPopupModal"));
-          }
+          if (document.visibilityState === "visible") openModal(document.getElementById(nextPopupId));
         }, 350);
       }
     }
@@ -57,11 +58,11 @@
       }
     });
 
-    const announcement = document.getElementById("homeAnnouncementModal");
-    if (announcement) {
+    const consultationInvite = document.getElementById("consultationInviteModal");
+    if (consultationInvite) {
       // main.js hides the preloader after 650ms with a 450ms fade.
       window.setTimeout(function () {
-        if (document.visibilityState === "visible") openModal(announcement);
+        if (document.visibilityState === "visible") openModal(consultationInvite);
       }, 1250);
     }
   });
