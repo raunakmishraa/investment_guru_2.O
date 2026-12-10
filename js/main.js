@@ -230,7 +230,7 @@ $(function () {
         <div class="course-mode-label">${mode.label} CLASS</div>
         <div class="course-mode-meta">
           <span>${training.duration}</span>
-          <span>${mode.label}</span>
+          <strong class="course-mode-highlight">${mode.label}</strong>
         </div>
         <div class="training-foot course-foot">
           <strong>${mode.price}</strong>
