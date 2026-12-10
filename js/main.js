@@ -225,7 +225,7 @@ $(function () {
         <p>${useFullDesc && t.description ? t.description : t.description}</p>
         <ul class="full-features">${t.keyFeatures.map((f) => `<li>${f}</li>`).join("")}</ul>
         <div class="training-foot course-foot">
-          <span>${t.duration}</span>
+          <span>${t.duration} • ${t.modeSummary}</span>
           <strong>${t.price}</strong>
           <div class="card-buttons">
             <a href="enrollment.html?course=${t.id}" class="btn btn-secondary">Enroll Now</a>
@@ -290,12 +290,13 @@ $(function () {
   /* =========================================================
      ENROLLMENT PAGE — dynamic card + dropdown
      ========================================================= */
-  function renderEnrollmentCard(training) {
+  function renderEnrollmentCard(training, selectedMode) {
+    const mode = training.modes.find((item) => item.value === selectedMode) || training.modes[0];
     return `
       <div class="training-card course-card${training.featured ? " featured" : ""}" style="grid-column:auto">
         <div class="training-tag course-tag">${training.tag}</div>
         <h3>${training.title}</h3>
-        <p>${training.duration} &nbsp;•&nbsp; <strong>${training.price}</strong></p>
+        <p><strong>Duration:</strong> ${training.duration}<br><strong>Mode:</strong> ${training.modeSummary}<br><strong>Price:</strong> ${training.price}</p>
         ${training.keyFeatures.length ? `<div class="key-features"><strong>Key Features:</strong>${training.keyFeatures.map((f) => `<p>${f}</p>`).join("")}</div>` : ""}
         <p class="enroll-desc">${training.description}</p>
       </div>`;
@@ -316,20 +317,30 @@ $(function () {
       ).join(""),
     );
 
-    // Render initial card
-    const initial =
-      TRAININGS.find((t) => t.id === $select.val()) || TRAININGS[0];
-    $("#enrollmentCard").html(
-      `<div class="training-grid course-grid" style="grid-template-columns:1fr;margin-top:35px">${renderEnrollmentCard(initial)}</div>`,
-    );
+    const $modeSelect = $("#courseMode");
+    const $priceInput = $("#coursePrice");
 
-    // Update card on change
-    $select.on("change", function () {
-      const selected =
-        TRAININGS.find((t) => t.id === $(this).val()) || TRAININGS[0];
+    function updateSelectedCourse() {
+      const selected = TRAININGS.find((t) => t.id === $select.val()) || TRAININGS[0];
+      $modeSelect.html(selected.modes.map((mode) =>
+        `<option value="${mode.value}">${mode.label}</option>`
+      ).join(""));
+      updateEnrollmentCard(selected);
+    }
+
+    function updateEnrollmentCard(training) {
+      const mode = training.modes.find((item) => item.value === $modeSelect.val()) || training.modes[0];
+      if ($priceInput.length) $priceInput.val(mode.price);
       $("#enrollmentCard").html(
-        `<div class="training-grid course-grid" style="grid-template-columns:1fr;margin-top:35px">${renderEnrollmentCard(selected)}</div>`,
+        `<div class="training-grid course-grid" style="grid-template-columns:1fr;margin-top:35px">${renderEnrollmentCard(training, mode.value)}</div>`,
       );
+    }
+
+    updateSelectedCourse();
+    $select.on("change", updateSelectedCourse);
+    $modeSelect.on("change", function () {
+      const selected = TRAININGS.find((t) => t.id === $select.val()) || TRAININGS[0];
+      updateEnrollmentCard(selected);
     });
   }
   populateEnrollDropdown();
