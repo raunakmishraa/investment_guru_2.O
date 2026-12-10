@@ -114,8 +114,10 @@ const TRAININGS = [
       "Systematic Trading: Short-term market movements are treated as opportunities, while trading is conducted systematically with proper risk management",
     ],
     keyFeatures: [],
-    duration: "",
-    price: "",
+    duration: "To be announced",
+    modeSummary: "Coming Soon",
+    modes: [{ label: "Coming Soon", value: "Coming Soon", price: "To be announced" }],
+    price: "To be announced",
     featured: false,
   },
 ];
