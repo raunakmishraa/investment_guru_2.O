@@ -88,8 +88,8 @@ const TRAININGS = [
     keyFeatures: ["Tax Planning", "Deduction Strategies", "Compliance Support"],
     duration: "30 Days",
     modeSummary: "Physical",
-    modes: [{ label: "Physical", value: "Physical", price: "NPR 2,500" }],
-    price: "NPR 2,500",
+    modes: [{ label: "Physical", value: "Physical", price: "NPR 25,000" }],
+    price: "NPR 25,000",
     featured: false,
   },
   {
