@@ -226,7 +226,6 @@ $(function () {
         <div class="training-tag course-tag">${training.tag}</div>
         <h3>${training.title}</h3>
         <p>${training.description}</p>
-        <ul class="full-features">${training.keyFeatures.map((feature) => `<li>${feature}</li>`).join("")}</ul>
         <div class="course-mode-label">${mode.label} CLASS</div>
         <div class="course-mode-meta">
           <span>${training.duration}</span>
