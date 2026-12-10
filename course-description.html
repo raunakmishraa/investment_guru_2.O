@@ -103,8 +103,9 @@
         $keyFeaturesList.html(course.keyFeatures.map(f => `<li>${f}</li>`).join(''));
 
         $('#courseMeta').html(`
-          <span>• ${course.duration}</span>
-          <strong style="color: var(--green-2) !important;"> • Rs. ${course.price}</strong>
+          <span>• Duration: ${course.duration}</span>
+          <span>• Mode: ${course.modeSummary}</span>
+          <strong style="color: var(--green-2) !important;">• ${course.price}</strong>
         `);
 
         $('#enrollBtn').attr('href', `enrollment.html?course=${course.id}`);
