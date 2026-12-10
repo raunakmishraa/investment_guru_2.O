@@ -2148,6 +2148,10 @@ textarea {
     gap: 40px
   }
 
+  .contact-form {
+    order: -1;
+  }
+
   .form-row {
     grid-template-columns: 1fr
   }
