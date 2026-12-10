@@ -2913,3 +2913,56 @@ textarea {
     font-size: 14px
   }
 }
+
+
+/* Training catalogue: consistent white cards and clear delivery-mode pricing. */
+.course-grid .course-card,
+.course-grid .course-card.featured {
+  background: #fff !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line);
+}
+.course-grid .course-card.featured .course-number,
+.course-grid .course-card .course-number { color: #15945a; }
+.course-grid .course-card.featured .course-tag,
+.course-grid .course-card .course-tag { color: var(--green); }
+.course-grid .course-card.featured p,
+.course-grid .course-card p { color: #6e7b76; }
+.course-grid .course-card.featured .course-foot,
+.course-grid .course-card .course-foot {
+  border-color: var(--line);
+  color: #75827d;
+}
+.course-grid .course-card.featured .course-foot strong,
+.course-grid .course-card .course-foot strong { color: var(--ink); }
+.course-mode-label {
+  display: inline-flex;
+  align-self: flex-start;
+  margin: 4px 0 12px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #e8f4ed;
+  color: #087a46;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.course-mode-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 18px;
+  color: #75827d;
+  font-size: 12px;
+}
+.course-grid .course-foot {
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.course-grid .course-foot .card-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.course-grid .course-foot .card-buttons .btn { flex: 1 1 120px; text-align: center; }
