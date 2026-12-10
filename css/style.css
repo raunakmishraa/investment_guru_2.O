@@ -681,11 +681,17 @@ textarea {
   border-color: #cbd8d1
 }
 
+.course-card:not(.featured),
+.training-card:not(.featured) {
+  background: #fff;
+  color: var(--ink);
+}
+
 .course-card.featured,
 .training-card.featured {
-  background: #0b1a14;
+  background: #000;
   color: #fff;
-  border-color: #0b1a14
+  border-color: #000
 }
 
 .course-number,
