@@ -2966,3 +2966,15 @@ textarea {
   gap: 10px;
 }
 .course-grid .course-foot .card-buttons .btn { flex: 1 1 120px; text-align: center; }
+
+
+/* Make Online / Physical labels stand out in course cards. */
+.course-mode-label,
+.course-mode-highlight {
+  color: #087a46 !important;
+  font-weight: 800 !important;
+}
+.course-mode-highlight {
+  font-size: 13px;
+  letter-spacing: .01em;
+}
