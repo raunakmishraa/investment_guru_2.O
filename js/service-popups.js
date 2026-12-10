@@ -4,7 +4,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     const modalIds = ["journalModal", "consultationInviteModal", "journalPopupModal"];
-    const popupSequence = ["consultationInviteModal", "journalPopupModal"];
+    const nextPopupById = { consultationInviteModal: "journalPopupModal" };
     const modals = modalIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -26,9 +26,8 @@
       }
 
       // Present the landing-page popups in order, starting with the free consultation invitation.
-      const sequenceIndex = popupSequence.indexOf(modal.id);
-      if (showNextPopup && sequenceIndex !== -1 && sequenceIndex < popupSequence.length - 1) {
-        const nextPopupId = popupSequence[sequenceIndex + 1];
+      const nextPopupId = nextPopupById[modal.id];
+      if (showNextPopup && nextPopupId) {
         window.setTimeout(function () {
           if (document.visibilityState === "visible") openModal(document.getElementById(nextPopupId));
         }, 350);
