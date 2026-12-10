@@ -3,8 +3,8 @@
   "use strict";
 
   document.addEventListener("DOMContentLoaded", function () {
-    const modalIds = ["journalModal", "consultationInviteModal", "homeAnnouncementModal", "journalPopupModal"];
-    const popupSequence = ["consultationInviteModal", "homeAnnouncementModal", "journalPopupModal"];
+    const modalIds = ["journalModal", "consultationInviteModal", "journalPopupModal"];
+    const popupSequence = ["consultationInviteModal", "journalPopupModal"];
     const modals = modalIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
