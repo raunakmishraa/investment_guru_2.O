@@ -109,7 +109,14 @@
           <strong style="color: var(--green-2) !important;">• ${course.price}</strong>
         `);
 
-        $('#enrollBtn').attr('href', `enrollment.html?course=${course.id}`);
+        if (course.id === 'intraday-trading') {
+          $('#enrollBtn').hide();
+        } else if (course.id === 'ig-basic-to-advance') {
+          $('#enrollBtn').attr('href', 'https://academy.investmentguru.com.np/?course=basic-to-advance-online').text('Enroll Online');
+          $('<a class="btn btn-outline full">Enroll Physical</a>').attr('href', 'enrollment.html?course=ig-basic-to-advance&mode=Physical').insertAfter('#enrollBtn');
+        } else {
+          $('#enrollBtn').attr('href', `enrollment.html?course=${encodeURIComponent(course.id)}&mode=${encodeURIComponent(course.modes[0].value)}`);
+        }
       });
     </script>
 </body>
