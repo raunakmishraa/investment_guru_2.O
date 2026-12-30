@@ -61,9 +61,9 @@ const TRAININGS = [
     modeSummary: "Physical & Online",
     modes: [
       { label: "Physical", value: "Physical", price: "NPR 8,000" },
-      { label: "Online", value: "Online", price: "NPR 6,000" },
+      { label: "Online", value: "Online", price: "To be announced" },
     ],
-    price: "NPR 8,000 (Physical) / NPR 6,000 (Online)",
+    price: "NPR 8,000 (Physical) / Online: To be announced",
     featured: false,
   },
   {

@@ -234,7 +234,7 @@ $(function () {
         <div class="training-foot course-foot">
           <strong>${mode.price}</strong>
           <div class="card-buttons">
-            <a href="enrollment.html?course=${encodeURIComponent(training.id)}&mode=${encodeURIComponent(mode.value)}" class="btn btn-secondary">Enroll Now</a>
+            <a href="${training.id === "ig-basic-to-advance" && mode.value === "Online" ? "https://academy.investmentguru.com.np/?course=basic-to-advance-online" : `enrollment.html?course=${encodeURIComponent(training.id)}&mode=${encodeURIComponent(mode.value)}`}" class="btn btn-secondary">Enroll Now</a>
             <a href="course-description.html?course=${encodeURIComponent(training.id)}" class="btn btn-outline">Learn More</a>
           </div>
         </div>
