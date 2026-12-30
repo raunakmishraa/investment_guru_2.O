@@ -60,10 +60,10 @@ const TRAININGS = [
     duration: "20 Hours",
     modeSummary: "Physical & Online",
     modes: [
-      { label: "Physical", value: "Physical", price: "NPR 8,000" },
-      { label: "Online", value: "Online", price: "To be announced" },
+      { label: "Physical", value: "Physical", price: "NRs. 9,999" },
+      { label: "Online", value: "Online", price: "NRs. 8,000" },
     ],
-    price: "NPR 8,000 (Physical) / Online: To be announced",
+    price: "NRs. 9,999 (Physical) / NRs. 8,000 (Online)",
     featured: false,
   },
   {
